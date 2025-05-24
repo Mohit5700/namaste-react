@@ -1,3 +1,85 @@
-#heading {
-  color: red;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto";
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid black;
+}
+
+.logo {
+  width: 150px;
+}
+
+.nav-items ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  padding: 0 40px;
+  font-size: 20px;
+}
+
+.body {
+  display: flex;
+}
+
+.search {
+  padding: 10px;
+}
+
+.restaurant-container {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.restaurant-card {
+  width: 300px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  margin: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px;
+}
+
+.restaurant-card:hover {
+  transform: scale(0.96, 0.96);
+  cursor: pointer;
+}
+
+.res-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  /* filter: brightness(80%); */
+}
+
+.res-name {
+  font-size: 18px;
+}
+
+.res-rating {
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.res-delivery-time {
+  font-weight: 700;
+}
+
+.res-cuisines,
+.res-cost,
+.res-area {
+  font-weight: 450;
+  color: #71797e;
+  margin-bottom: 5px;
 }
