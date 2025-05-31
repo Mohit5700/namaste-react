@@ -13,7 +13,8 @@
 }
 
 .logo {
-  width: 150px;
+  width: 100px;
+  margin-left: 20px;
 }
 
 .nav-items ul {
@@ -24,18 +25,18 @@
   font-size: 20px;
 }
 
-.body {
-  display: flex;
-}
-
-.search {
+.filter-btn {
   padding: 10px;
+  cursor: pointer;
+  margin: 10px;
 }
 
 .restaurant-container {
   margin-top: 32px;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
 }
 
 .restaurant-card {
