@@ -26,9 +26,9 @@
 }
 
 .filter-btn {
-  padding: 10px;
+  padding: 5px;
   cursor: pointer;
-  margin: 10px;
+  margin-top: 10px;
 }
 
 .restaurant-container {
@@ -61,7 +61,6 @@
   object-fit: cover;
   border-radius: 16px;
   margin-bottom: 12px;
-  /* filter: brightness(80%); */
 }
 
 .res-name {
@@ -83,4 +82,44 @@
   font-weight: 450;
   color: #71797e;
   margin-bottom: 5px;
+}
+
+.shimmer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.shimmer-card {
+  width: 300px;
+  height: 300px;
+  background-color: #f0f0f0;
+  margin: 10px;
+}
+
+.login {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.filter {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.search {
+  display: flex;
+  gap: 5px;
+}
+
+.search-box {
+  padding: 5px;
+  margin-top: 10px;
+}
+.search-btn {
+  margin-top: 10px;
+  padding: 5px;
+  cursor: pointer;
 }
