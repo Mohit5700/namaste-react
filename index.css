@@ -2,7 +2,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Roboto";
+  font-family: "Roboto", sans-serif;
 }
 
 .header {
@@ -122,4 +122,52 @@
   margin-top: 10px;
   padding: 5px;
   cursor: pointer;
+}
+
+.res-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.res-details h1 {
+  margin: 32px 0;
+}
+
+.res-info-container {
+  padding: 16px;
+  width: 700px;
+  border-radius: 16px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  background-color: #f0f0f0;
+}
+
+.dot {
+  color: #71797e;
+  margin: 0 5px;
+}
+
+.cuisine {
+  margin-top: 8px;
+  margin-bottom: 10px;
+  color: orangered;
+}
+
+.area {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.area span {
+  font-weight: 300;
+  margin-left: 12px;
+}
+.del-time {
+  font-size: 14px;
+}
+
+.nav-link,
+.res-link {
+  text-decoration: none;
+  color: #000;
 }

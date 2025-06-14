@@ -1,12 +1,13 @@
 import RestaurantCard from "./RestaurantCard";
 import Shimmer from "./Shimmer";
+import { RESTAURANT_URL } from "../utils/constants";
+import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 
 const Body = () => {
   // Local State Variable - Super powerful variable
   let [listOfRestaurants, setListOfRestaurants] = useState([]);
   let [filteredRestaurants, setFilteredRestaurants] = useState([]);
-
   const [searchText, setSearchText] = useState("");
 
   useEffect(() => {
@@ -15,9 +16,7 @@ const Body = () => {
   }, []);
 
   const fetchData = async () => {
-    const data = await fetch(
-      "https://www.swiggy.com/dapi/restaurants/list/v5?lat=28.6738274&lng=77.1642584&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING"
-    );
+    const data = await fetch(RESTAURANT_URL);
     const json = await data.json();
 
     // Re-Render the component with updated data
@@ -71,7 +70,13 @@ const Body = () => {
       </div>
       <div className="restaurant-container">
         {filteredRestaurants.map((restauarant) => (
-          <RestaurantCard key={restauarant.info.id} resData={restauarant} />
+          <Link
+            className="res-link"
+            key={restauarant.info.id}
+            to={"restaurants/" + restauarant.info.id}
+          >
+            <RestaurantCard resData={restauarant} />
+          </Link>
         ))}
       </div>
     </div>
