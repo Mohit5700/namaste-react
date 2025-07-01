@@ -1,34 +1,21 @@
 import RestaurantCard from "./RestaurantCard";
 import Shimmer from "./Shimmer";
-import { RESTAURANT_URL } from "../utils/constants";
 import { Link } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import useRestaurantList from "../utils/useRestaurantList";
+import useOnlineStatus from "../utils/useOnlineStatus";
 
 const Body = () => {
-  // Local State Variable - Super powerful variable
-  let [listOfRestaurants, setListOfRestaurants] = useState([]);
-  let [filteredRestaurants, setFilteredRestaurants] = useState([]);
   const [searchText, setSearchText] = useState("");
+  const { listOfRestaurants, filteredRestaurants, setFilteredRestaurants } =
+    useRestaurantList();
 
-  useEffect(() => {
-    // API call inside useEffect
-    fetchData();
-  }, []);
-
-  const fetchData = async () => {
-    const data = await fetch(RESTAURANT_URL);
-    const json = await data.json();
-
-    // Re-Render the component with updated data
-    setListOfRestaurants(
-      json?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle?.restaurants
+  const onlineStatus = useOnlineStatus();
+  if (onlineStatus === false)
+    return (
+      <h1>Looks like you're offline!! Please check your internet connection</h1>
     );
-    setFilteredRestaurants(
-      json?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle?.restaurants
-    );
-  };
 
-  // Conditional rendering - Rendering basis on some condition
   return listOfRestaurants?.length === 0 ? (
     <Shimmer />
   ) : (
@@ -69,7 +56,7 @@ const Body = () => {
         </button>
       </div>
       <div className="restaurant-container">
-        {filteredRestaurants.map((restauarant) => (
+        {filteredRestaurants?.map((restauarant) => (
           <Link
             className="res-link"
             key={restauarant.info.id}
