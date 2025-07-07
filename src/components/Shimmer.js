@@ -1,16 +1,16 @@
 const Shimmer = () => {
   return (
-    <div className="shimmer-container">
-      <div className="shimmer-card"></div>
-      <div className="shimmer-card"></div>
-      <div className="shimmer-card"></div>
-      <div className="shimmer-card"></div>
-      <div className="shimmer-card"></div>
-      <div className="shimmer-card"></div>
-      <div className="shimmer-card"></div>
-      <div className="shimmer-card"></div>
-      <div className="shimmer-card"></div>
-      <div className="shimmer-card"></div>
+    <div className="flex flex-wrap justify-center items-center">
+      <div className="w-72 h-72 bg-[#f0f0f0] m-2.5"></div>
+      <div className="w-72 h-72 bg-[#f0f0f0] m-2.5"></div>
+      <div className="w-72 h-72 bg-[#f0f0f0] m-2.5"></div>
+      <div className="w-72 h-72 bg-[#f0f0f0] m-2.5"></div>
+      <div className="w-72 h-72 bg-[#f0f0f0] m-2.5"></div>
+      <div className="w-72 h-72 bg-[#f0f0f0] m-2.5"></div>
+      <div className="w-72 h-72 bg-[#f0f0f0] m-2.5"></div>
+      <div className="w-72 h-72 bg-[#f0f0f0] m-2.5"></div>
+      <div className="w-72 h-72 bg-[#f0f0f0] m-2.5"></div>
+      <div className="w-72 h-72 bg-[#f0f0f0] m-2.5"></div>
     </div>
   );
 };

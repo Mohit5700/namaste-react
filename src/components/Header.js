@@ -10,14 +10,14 @@ const Header = () => {
 
   useEffect(() => {}, [btnName]);
   return (
-    <div className="header">
+    <div className="flex justify-around shadow-md">
       <div className="logo-container">
         <Link to="/">
-          <img className="logo" src={LOGO_URL} alt="logo-image" />
+          <img className="w-24" src={LOGO_URL} />
         </Link>
       </div>
-      <div className="nav-items">
-        <ul>
+      <div className="flex items-center text-lg">
+        <ul className="flex list-none m-4 gap-10">
           <li>Online Status: {onlineStatus ? "🟢" : "🔴"}</li>
           <li>
             <Link className="nav-link" to="/">
@@ -41,7 +41,7 @@ const Header = () => {
           </li>
           <li>Cart</li>
           <button
-            className="login"
+            className="cursor-pointer"
             onClick={() =>
               btnName === "Login" ? setBtnName("Logout") : setBtnName("Login")
             }
