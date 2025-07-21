@@ -1,4 +1,4 @@
-import RestaurantCard from "./RestaurantCard";
+import RestaurantCard, { withOfferLabel } from "./RestaurantCard";
 import Shimmer from "./Shimmer";
 import { Link } from "react-router-dom";
 import { useState } from "react";
@@ -9,6 +9,8 @@ const Body = () => {
   const [searchText, setSearchText] = useState("");
   const { listOfRestaurants, filteredRestaurants, setFilteredRestaurants } =
     useRestaurantList();
+
+  const RestaurantCardWithOffer = withOfferLabel(RestaurantCard);
 
   const onlineStatus = useOnlineStatus();
   if (onlineStatus === false)
@@ -31,7 +33,7 @@ const Body = () => {
             }}
           />
           <button
-            className="px-4 py-2 m-4 bg-green-200 rounded-md shadow-sm cursor-pointer"
+            className="px-4 py-2 m-4 text-black font-bold bg-orange-400 rounded-md shadow-sm cursor-pointer"
             onClick={() => {
               // Filter the restaurant and update UI
               const filteredList = listOfRestaurants.filter((res) =>
@@ -45,7 +47,7 @@ const Body = () => {
         </div>
         <div className="search m-4 p-4 flex items-center">
           <button
-            className="px-4 py-2 bg-gray-100 shadow-md cursor-pointer"
+            className="px-4 py-2 font-bold bg-gray-100 shadow-md cursor-pointer"
             onClick={() => {
               const filteredList = listOfRestaurants.filter(
                 (res) => res.info.avgRating >= 4.5
@@ -56,15 +58,23 @@ const Body = () => {
             Top Rated Restaurants
           </button>
         </div>
+        <div className="search m-4 p-4 flex items-center">
+          <label className="mr-2">Username</label>
+          <input className="border border-black p-2" />
+        </div>
       </div>
       <div className="flex items-center justify-center flex-wrap p-4">
-        {filteredRestaurants?.map((restauarant) => (
+        {filteredRestaurants?.map((restaurant) => (
           <Link
             className="res-link"
-            key={restauarant.info.id}
-            to={"restaurants/" + restauarant.info.id}
+            key={restaurant.info.id}
+            to={"restaurants/" + restaurant.info.id}
           >
-            <RestaurantCard resData={restauarant} />
+            {restaurant.info.aggregatedDiscountInfoV3 ? (
+              <RestaurantCardWithOffer resData={restaurant} />
+            ) : (
+              <RestaurantCard resData={restaurant} />
+            )}
           </Link>
         ))}
       </div>

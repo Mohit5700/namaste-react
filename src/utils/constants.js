@@ -9,3 +9,9 @@ export const RESTAURANT_URL =
 
 export const MENU_URL =
   "https://www.swiggy.com/dapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=28.6738274&lng=77.1642584&restaurantId=";
+
+export const VEG_URL =
+  "https://www.pngkey.com/png/detail/261-2619381_chitr-veg-symbol-svg-veg-and-non-veg.png";
+
+export const NON_VEG_URL =
+  "https://www.pngkey.com/png/detail/245-2459071_non-veg-icon-non-veg-symbol-png.png";

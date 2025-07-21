@@ -1,6 +1,6 @@
-import User from "./User";
 import UserClass from "./UserClass";
 import React from "react";
+import UserContext from "../utils/UserContext";
 
 class About extends React.Component {
   constructor(props) {
@@ -18,24 +18,14 @@ class About extends React.Component {
       <div>
         <h1>About</h1>
         <h2>This is Namaste React</h2>
+        <UserContext.Consumer>
+          {({ loggedInUser }) => <h1>{loggedInUser}</h1>}
+        </UserContext.Consumer>
         <UserClass name={"First"} location={"Delhi"} />
       </div>
     );
   }
 }
-
-// const About = () => {
-//   return (
-//     <div>
-//       <h1>About</h1>
-//       <h2>This is Namaste React</h2>
-//       <UserClass
-//         name={"Mohit Khandelwal (class component)"}
-//         location={"Delhi (class component)"}
-//       />
-//     </div>
-//   );
-// };
 
 export default About;
 

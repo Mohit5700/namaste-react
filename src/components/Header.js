@@ -1,23 +1,26 @@
 import { LOGO_URL } from "../utils/constants";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { Link } from "react-router-dom";
 import useOnlineStatus from "../utils/useOnlineStatus";
+import UserContext from "../utils/UserContext";
 
 const Header = () => {
   const [btnName, setBtnName] = useState("Login");
 
   const onlineStatus = useOnlineStatus();
 
+  const { loggedInUser } = useContext(UserContext);
+
   useEffect(() => {}, [btnName]);
   return (
-    <div className="flex justify-around shadow-md">
+    <div className="flex justify-around shadow-md bg-orange-400">
       <div className="logo-container">
         <Link to="/">
           <img className="w-24" src={LOGO_URL} />
         </Link>
       </div>
       <div className="flex items-center text-lg">
-        <ul className="flex list-none m-4 gap-10">
+        <ul className="flex list-none m-4 gap-10 text-black font-bold">
           <li>Online Status: {onlineStatus ? "🟢" : "🔴"}</li>
           <li>
             <Link className="nav-link" to="/">
@@ -48,6 +51,7 @@ const Header = () => {
           >
             {btnName}
           </button>
+          <li>{loggedInUser}</li>
         </ul>
       </div>
     </div>
