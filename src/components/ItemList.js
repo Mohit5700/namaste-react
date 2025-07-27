@@ -1,6 +1,12 @@
+import { useDispatch } from "react-redux";
+import { addItem } from "../utils/cartSlice";
 import { VEG_URL, NON_VEG_URL, CDN_URL } from "../utils/constants";
 
 const ItemList = ({ items }) => {
+  const dispatch = useDispatch();
+  const handleAddItem = (item) => {
+    dispatch(addItem(item));
+  };
   return (
     <div>
       {items.map((item, index) => (
@@ -65,6 +71,7 @@ const ItemList = ({ items }) => {
               <button
                 className="px-10 py-1 mt-2 w-full text-green-600 shadow-[0_0_4px_rgba(0,0,0,0.3)] rounded-lg font-bold 
                           cursor-pointer tracking-tighter transition-all duration-200 hover:bg-gray-300"
+                onClick={() => handleAddItem(item)}
               >
                 ADD
               </button>
