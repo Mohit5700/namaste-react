@@ -26,6 +26,7 @@ const Body = () => {
         <div className="search m-4 p-4">
           <input
             type="text"
+            data-testid="searchInput"
             className="border border-black mr-3"
             value={searchText}
             onChange={(e) => {

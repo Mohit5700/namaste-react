@@ -13,7 +13,10 @@ const RestaurantCard = (props) => {
   } = resData?.info;
 
   return (
-    <div className="w-75 min-h-96 p-2.5 m-2.5 overflow-hidden flex flex-col justify-between transition-all duration-300 ease-in-out hover:scale-95 cursor-pointer">
+    <div
+      data-testid="resCard"
+      className="w-75 min-h-96 p-2.5 m-2.5 overflow-hidden flex flex-col justify-between transition-all duration-300 ease-in-out hover:scale-95 cursor-pointer"
+    >
       <img
         className="w-full h-48 object-cover mb-3 rounded-2xl"
         src={CDN_URL + cloudinaryImageId}
